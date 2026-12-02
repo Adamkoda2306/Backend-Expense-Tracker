@@ -1,0 +1,48 @@
+for running
+
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+################### MAIN CODE ######################
+
+/*
+                    in main.py
+*/
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from api.general import health
+
+
+app = FastAPI(
+    title="Expense Tracker",
+    version="1.0.0",
+    description="Backend Server using the FastAPI"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_credentials=True,
+    allow_headers=["*"]
+)
+
+
+app.include_router(health.router, prefix="/api/v1", tags=["health"])
+
+@app.get("/")
+def root():
+    return { "message": "Visit /docs for the Swaager UI of the Backend Server" }
+
+
+/*
+                    in routes
+*/
+
+from fastapi import APIRouter, status
+
+router = APIRouter()
+
+@router.get("/health", status_code=status.HTTP_200_OK)
+def healthCheck():
+    return { "message": "Server is Live!" }

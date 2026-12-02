@@ -1,0 +1,7 @@
+1. Writing the prefix in the router => prefix should only be written in the include_router() only and the prefix should not end with /
+
+2. In the tests the files names should be either *_test.py (or) test_*.py and for the configuration file it should be conftest.py
+
+3. Use httpx2 instead of httpx as it gives waring while testing as version deprecated so use httpx2 for so such warnings
+
+4. USE the PORT = 14441 (SQL) not the PORT = 14445(SQLX) as sqlalchemy uses the SQL => 14441

@@ -1,0 +1,24 @@
+python -m venv env
+
+source env/bin/activate
+
+pip install fastapi pytest httpx2 uvicorn
+
+pip install python-dotenv
+
+pip install sqlalchemy pymysql cryptography
+
+
+
+
+
+
+
+
+##### FOR RUNNING THE SERVER
+
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+##### FOR TESTING => but make sure you have the pytest.ini
+
+pytest -v
